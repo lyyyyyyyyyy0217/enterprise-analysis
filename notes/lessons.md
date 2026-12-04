@@ -57,6 +57,16 @@
 - 类型转换：source_code/firm_id 保持文本（18 位代码保留全部位数）；三列日期 → datetime64[us]。
 - 结果：清洗后 1037 业务行，变量名 `crosswalk_clean`。
 
+## 第 2 小题 · 第六步 清洗财务指标表（financial_indicators.csv）
+- 读入 GB18030+分号，5216 行 × 11 列；`report_id` 列名带 BOM+零宽（`\ufeffreport_id\u200b`），`来源_roe_prior_report_id` 带“来源_”前缀，均经 clean_colname 清理；剔除 `export_batch_note`。
+- **百分号与小数分隔符混用（关键）**：四项指标绝大多数用逗号作小数点（`0,525776106642`）；`asset_liability_ratio` 有 **3 条带百分号**（`91.2951201042%`、`120.5148229283%`、`110.10275218679999%`，用点作小数点），须 ÷100 只换算一次。解析规则：NFKC → 去 % → 括号负数 → 逗号/点作小数点 → 有 % 则 ÷100；同时含逗号与点记缺失。
+- **ratio_unit 恒为 `decimal`**（5216 行同一值）→ 指标本已为小数，无单位换算；`source_id` 恒为 `A_IND`。
+- **四项指标解析结果**：asset_liability_ratio 非空 5162（3 含 %）、roe 非空 3526、current_ratio/quick_ratio 非空 5162，四列**非空无法解析数均为 0**。
+- **total_asset_turnover 全空（5216）**：核实后不纳入后续四项原表指标的连接与统计。
+- **键与引用**：`report_id` 唯一（5216 无重复无缺失，含 106 条版本 `-2` 修订版）；`roe_prior_report_id` 非空 4093（唯一 3992），**引用值全部能在本表 report_id 找到（0 缺失）**。
+- **异常计数全 0**：无重复表头/合计行/全空行/完全重复行；published_date 全为标准 `YYYY-MM-DD`（17 个取值）。
+- 结果：清洗后 5216 业务行，变量名 `indicators_clean`。
+
 ## 通用经验（两表复用）
 - **全空行判断必须排除元数据列**：读入时插入的 `_source_row`/`_source_file` 非空，会导致
   `df.isna().all(axis=1)` 判定失败，全空行剔不掉。应只对业务列做 `isna().all(axis=1)`。

@@ -14,7 +14,7 @@
 - [ ] 清洗两批财务报告 financial_batch_1.csv / financial_batch_2.xlsx
 - [x] 清洗企业代码对照表 entity_crosswalk.csv
 - [ ] 清洗重点企业名录历史表 key_enterprise_history.xlsx
-- [ ] 清洗财务指标表 financial_indicators.csv
+- [x] 清洗财务指标表 financial_indicators.csv
 
 ## 第 3 小题：拼接财报并连接企业信息
 - [ ] 按公布日期筛选可见记录并拼接财报
