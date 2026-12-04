@@ -1,0 +1,11 @@
+# 七份原始数据（仅本地运行，不上传 GitHub、不进提交包）
+data/
+
+# Jupyter 缓存
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
