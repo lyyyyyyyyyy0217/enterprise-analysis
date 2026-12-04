@@ -17,3 +17,18 @@
 - 键诊断：`registry_record_id` 唯一（1085 无重复无缺失）；`supersedes_record_id` 85 个非空引用全部能在表中找到（0 缺失）。
 - 类型转换：`version` → Int64；四个日期列 → datetime64[us]；`source_code`/`firm_name`/`source_id` 及两个记录编号保持文本。
 - 结果：清洗后 1085 业务行，留存 `_source_row`/`_source_file` 元数据列，变量名 `registry_clean`。
+
+## 第 2 小题 · 第二步 清洗企业属性历史表（enterprise_profile_history.xlsx）
+- Excel：第 3 行列名、第 4 行起业务记录；剔除无名序号列 + `export_batch_note`；清理 `profile_record_id` 列名 BOM+零宽。
+- **剔除 2 个非业务行**：表内重复表头 1（原始行号 524，整行列名）+ 全空行 1（原始行号 1046，末行全空）。
+- **重复**：3 组完全重复（`PRO-E000225-1`、`PRO-E000274-1`、`PRO-E000291-1` 各出现 2 次），第 2 小题只统计不去重，留第 3 小题统一处理。
+- **`-SUP` 后缀**：3 个 `PRO-E000249/435/753-1-SUP` 是补充属性记录（有明确 valid_from 2020-01-01 至 valid_to 2024-12-31），非重复、正常保留。
+- **valid_to 标记**：原本为空(未失效) 953、有效 88、非空但无法解析 0（加 `valid_to_status` 列，供第 3 小题区分）。
+- **industry 缺失 25 个**：按规则"行业缺失保持为空"，不填补。
+- 结果：清洗后 1041 业务行，变量名 `profile_clean`。
+
+## 通用经验（两表复用）
+- **全空行判断必须排除元数据列**：读入时插入的 `_source_row`/`_source_file` 非空，会导致
+  `df.isna().all(axis=1)` 判定失败，全空行剔不掉。应只对业务列做 `isna().all(axis=1)`。
+- **"非整数"统计要排除 NaN**：`df['x'].astype(str)` 会把 NaN 转成字符串 `'nan'`，误判为"非整数"。
+  正确写法：`df['x'].notna() & ~df['x'].astype(str).str.match(r'^\d+$')`。
