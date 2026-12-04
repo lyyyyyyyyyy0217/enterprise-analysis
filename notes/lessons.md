@@ -46,6 +46,7 @@
 - **会计恒等式剔除**：|资产−负债−权益|>0.03 万元 → 剔除整份财报，两批各剔 6 条。
 - **剔除前统计**：batch_1 亏损 996 / 负权益 730；batch_2 亏损 1066 / 负权益 837。
 - **重复与键**：两批 report_id 各重复 12（副本留第 3 小题）；supersedes_report_id batch_1 55、batch_2 106 引用均完整；完整重复记录各 3。
+- **source_code 值级脏字符（第 3 小题开工前补修）**：两批财报的 `source_code` 值本身混入零宽空格（`\u200b` 前缀，batch_1 703 行、batch_2 761 行）、全角数字（`９１０…` 各 3 行）、字母 O 替代数字 0（`91O…` 各 3 行）；batch_2 另有 1 个 `report_id` 值带零宽。首次清洗只做了 `strip`，未对值做 NFKC + 去零宽，导致 source_code 大量无法与对照表匹配。已补修：对 `source_code/report_id/supersedes_report_id` 做 `NFKC 全角转半角 + 去 U+FEFF/U+200B`。补修后仅剩字母 O 的 6 条（`91O…`，非 NFKC/零宽可修复，属真实脏值）与 source_code 缺失 6 条为无法匹配来源。
 - 结果：batch_1 清洗后 3319 行（变量 `batch1_clean`）、batch_2 清洗后 3661 行（变量 `batch2_clean`）。
 
 ## 第 2 小题 · 第四步 清洗企业代码对照表（entity_crosswalk.csv）
