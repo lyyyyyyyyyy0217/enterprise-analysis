@@ -27,8 +27,19 @@
 - **industry 缺失 25 个**：按规则"行业缺失保持为空"，不填补。
 - 结果：清洗后 1041 业务行，变量名 `profile_clean`。
 
+## 第 2 小题 · 第五步 清洗重点企业名录表（key_enterprise_history.xlsx）
+- Excel：第 3 行列名、第 4 行起业务记录；列名 `list_record_id` 带 BOM+零宽，已清理；剔除无名序号列 + `export_batch_note`。
+- **剔除 2 个非业务行**：表内重复表头 1（原始行号 2337，整行列名）+ 表尾合计行 1（原始行号 4672，首列值为「合计」）。
+- **类别字段**：`is_key` 取值「是」1530 /「否」3137；`rating` 取值「A」1525 / 空 3142；`source_id` 恒为 `A_KEY`。
+  `rating` 空集中在 `is_key=否` 的非重点企业（3129 条），`is_key=是` 中 rating 空 13 条、`is_key=否` 中 rating=A 有 8 条，均为数据既有状态，第 2 小题只统计类别取值与缺失、不改动。
+- **键诊断**：`list_record_id` 唯一（4667 无重复无缺失）；`supersedes_record_id` 21 个非空引用全部能在表中找到（0 缺失）；完全重复行 0。
+- **类型转换**：`version`、`list_year` → Int64；`published_date`、`code_reference_date` → datetime64[us]；`remark` 全空（符合任务书"remark 本批全空"）。
+- 结果：清洗后 4667 业务行，变量名 `key_clean`。
+
 ## 通用经验（两表复用）
 - **全空行判断必须排除元数据列**：读入时插入的 `_source_row`/`_source_file` 非空，会导致
   `df.isna().all(axis=1)` 判定失败，全空行剔不掉。应只对业务列做 `isna().all(axis=1)`。
 - **"非整数"统计要排除 NaN**：`df['x'].astype(str)` 会把 NaN 转成字符串 `'nan'`，误判为"非整数"。
   正确写法：`df['x'].notna() & ~df['x'].astype(str).str.match(r'^\d+$')`。
+- **crosstab 默认 dropna=True 会漏统计**：`pd.crosstab` 默认丢弃含空值的行/列，统计类别分布时容易
+  把空值看漏。应显式 `dropna=False`，或直接用 `value_counts(dropna=False)` 看全量分布。
