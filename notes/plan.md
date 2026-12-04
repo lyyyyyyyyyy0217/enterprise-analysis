@@ -12,7 +12,7 @@
 - [ ] 清洗企业登记表 enterprise_registry.csv
 - [ ] 清洗企业属性历史表 enterprise_profile_history.xlsx
 - [ ] 清洗两批财务报告 financial_batch_1.csv / financial_batch_2.xlsx
-- [ ] 清洗企业代码对照表 entity_crosswalk.csv
+- [x] 清洗企业代码对照表 entity_crosswalk.csv
 - [ ] 清洗重点企业名录历史表 key_enterprise_history.xlsx
 - [ ] 清洗财务指标表 financial_indicators.csv
 

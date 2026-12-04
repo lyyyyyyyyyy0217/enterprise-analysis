@@ -48,6 +48,15 @@
 - **重复与键**：两批 report_id 各重复 12（副本留第 3 小题）；supersedes_report_id batch_1 55、batch_2 106 引用均完整；完整重复记录各 3。
 - 结果：batch_1 清洗后 3319 行（变量 `batch1_clean`）、batch_2 清洗后 3661 行（变量 `batch2_clean`）。
 
+## 第 2 小题 · 第四步 清洗企业代码对照表（entity_crosswalk.csv）
+- 读入 UTF-8+逗号，1037 行 × 5 列；文件表头带 UTF-8 BOM（U+FEFF），**pandas 3.x 读 UTF-8 CSV 会自动剥离 BOM**（不同于 GB18030 读入需手动清理），列名读入即干净；本表无 `export_batch_note` 附列。
+- **本表是七表中最干净的一张**：无重复表头、无合计行、无全空行、无完全重复行；日期三列（published_date/valid_from/valid_to）全为标准 `YYYY-MM-DD`，无 Excel 序号、无日月不明、无非法日期、无全角、无首尾空白。异常计数全部为 0。
+- **键诊断（关键业务发现）**：`source_code`（原企业代码）唯一（1037 无重复无缺失），是业务键；`firm_id`（统一企业编号）**非唯一**——1000 个唯一值，37 家企业各出现 2 次。
+- **37 家"代码变更"企业**（E000001、E000026…每隔 25 号）：同一 firm_id 有新旧两条映射——旧代码 9100… 的 `valid_to=2023-07-01`（失效），新代码 9200… 的 `valid_from=2023-07-01`（生效）、`valid_to` 空（未失效）、`published_date` 统一 2023-06-20。这正是第 3 小题第 2 步"匹配统一企业编号"须按 `valid_from <= code_reference_date < valid_to` 判断唯一有效匹配、而非直接按 source_code 一 一对应的原因。
+- valid_to 三态标记：未失效(空) 1000、有效 37、无法解析 0（加 `valid_to_status` 列）。
+- 类型转换：source_code/firm_id 保持文本（18 位代码保留全部位数）；三列日期 → datetime64[us]。
+- 结果：清洗后 1037 业务行，变量名 `crosswalk_clean`。
+
 ## 通用经验（两表复用）
 - **全空行判断必须排除元数据列**：读入时插入的 `_source_row`/`_source_file` 非空，会导致
   `df.isna().all(axis=1)` 判定失败，全空行剔不掉。应只对业务列做 `isna().all(axis=1)`。
