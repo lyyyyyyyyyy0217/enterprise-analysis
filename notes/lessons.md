@@ -127,3 +127,19 @@
   （均 2022 年：E000572 前档权益正常但原表 ROE 偏差；E000565/E000117 前档权益为负但平均权益仍 >0）。
   统一剔除 3 条 → 合格表 1000 企业 / 5027 企业年度，落盘 `outputs/enterprise_year_qualified.csv`
   （utf-8-sig，48 列）。
+
+## 第 5 小题 · 统计数据覆盖、缺失与分布
+- **第一步起点口径**：存续判断从 **reg_eff 998 家有效登记企业**出发（不是 reg_matched 1082 行、也不是
+  合格表 1000 家）。合格表 1000 家 − reg_eff 998 家 = 2 家无有效登记记录的企业（reg_match=未匹配），
+  第一步不纳入。登记表日期全干净：成立日期 0 未知、退出日期非空 50 全可解析，故“成立日期未知/退出日期
+  无法确认”单独统计 = 0。
+- **第一步“可见财报”口径**：= fin_matched 中 firm_id 非空，按 (firm_id, report_year) 去重组合（5073 个），
+  不能用行数（6948 行含副本/多版本）。类2 = 可见组合 − 合格组合 = 46 个企业年度。
+- **退出日期为空 ≠ 数据缺失**：exit_date 空 4902 条 = 企业尚未登记退出（仍在存续），是业务含义而非缺失。
+- **matplotlib 3.11 boxplot 的 `vert` 参数已弃用**：改用 `orientation='vertical'`，否则报
+  MatplotlibDeprecationWarning。中文字体用 `plt.rcParams['font.sans-serif']=['SimHei','Microsoft YaHei']`
+  + `axes.unicode_minus=False`。
+- **营收分布右偏、利润率对称**：营收均值 6655 >> 中位数 3587（极端大值 59.5 亿拉高均值）；利润率均值
+  ≈中位数 0.08、Q1 为负（约 25% 亏损）。直方图横轴宜截断至 99 分位以突出主体分布。
+- **抽查回查原始文件注意列名脏字符**：financial_batch_1.csv 的 report_id 列名带 BOM+零宽
+  （`\ufeffreport_id\u200b`），直接 `df['report_id']` 会 KeyError，须先规范化列名。
