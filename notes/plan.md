@@ -8,12 +8,12 @@
 - [ ] 让 AI 工具读取并解释规则文件，确认理解无误后开始分析
 
 ## 第 2 小题：逐表清洗数据
-- [ ] 读入诊断（四步顺序：读入诊断 → 整理文本 → 转换类型 → 检查重复与键）
-- [ ] 清洗企业登记表 enterprise_registry.csv
-- [ ] 清洗企业属性历史表 enterprise_profile_history.xlsx
-- [ ] 清洗两批财务报告 financial_batch_1.csv / financial_batch_2.xlsx
+- [x] 读入诊断（四步顺序：读入诊断 → 整理文本 → 转换类型 → 检查重复与键）
+- [x] 清洗企业登记表 enterprise_registry.csv
+- [x] 清洗企业属性历史表 enterprise_profile_history.xlsx
+- [x] 清洗两批财务报告 financial_batch_1.csv / financial_batch_2.xlsx
 - [x] 清洗企业代码对照表 entity_crosswalk.csv
-- [ ] 清洗重点企业名录历史表 key_enterprise_history.xlsx
+- [x] 清洗重点企业名录历史表 key_enterprise_history.xlsx
 - [x] 清洗财务指标表 financial_indicators.csv
 
 ## 第 3 小题：拼接财报并连接企业信息
@@ -23,10 +23,10 @@
 - [x] 连接登记 / 属性 / 重点名录 / 原表指标
 
 ## 第 4 小题：计算经营指标并核对原表
-- [ ] 计算四项经营指标
-- [ ] 核对原表资产负债率
-- [ ] 按原表引用上年报告重算 ROE（重算值一）
-- [ ] 按本次截止日重算 ROE（重算值二）并比较
+- [x] 计算四项经营指标
+- [x] 核对原表资产负债率
+- [x] 按原表引用上年报告重算 ROE（重算值一）
+- [x] 按本次截止日重算 ROE（重算值二）并比较
 
 ## 第 5 小题：统计数据覆盖、缺失与分布
 - [ ] 统计存续企业报告覆盖情况
