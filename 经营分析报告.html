@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业经营分析报告 · 第一题</title>
+<style>
+  :root {
+    --ink: #1a2332;
+    --muted: #5b6675;
+    --line: #e4e8ef;
+    --bg: #f7f9fc;
+    --card: #ffffff;
+    --brand: #2c5f8a;
+    --brand-dark: #1f4a6e;
+    --accent: #b5483a;
+    --ok: #2e7d4f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 24px 72px; }
+  header.report-head {
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+    color: #fff;
+    border-radius: 14px;
+    padding: 34px 36px;
+    margin-bottom: 28px;
+  }
+  header.report-head h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .5px; }
+  header.report-head .sub { opacity: .92; font-size: 14px; }
+  header.report-head .meta {
+    margin-top: 16px; font-size: 12.5px; opacity: .85;
+    display: flex; flex-wrap: wrap; gap: 6px 18px;
+  }
+  .tag {
+    display: inline-block; background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    padding: 1px 10px; border-radius: 20px;
+  }
+  section { margin-bottom: 30px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px 30px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  h2 {
+    font-size: 20px; margin: 4px 0 14px;
+    padding-left: 12px; border-left: 4px solid var(--brand);
+  }
+  h3 { font-size: 16px; margin: 22px 0 10px; color: var(--brand-dark); }
+  p { margin: 10px 0; color: #2a3442; }
+  .lead { font-size: 15px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .key-num { color: var(--accent); font-weight: 700; }
+  .up { color: var(--accent); font-weight: 700; }
+  .down { color: var(--ok); font-weight: 700; }
+  table {
+    border-collapse: collapse; width: 100%;
+    margin: 14px 0; font-size: 13.5px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 11px; text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: #eef3f9; color: var(--brand-dark);
+    font-weight: 600; white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+  .tbl-caption { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+  .figure { margin: 18px 0 6px; text-align: center; }
+  .figure img {
+    width: 100%; max-width: 880px; height: auto;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: #fff;
+  }
+  .fig-caption { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 5px 0; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0; }
+  .summary-box { background: #f2f6fb; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .summary-box .k { font-size: 12px; color: var(--muted); }
+  .summary-box .v { font-size: 18px; font-weight: 700; color: var(--brand-dark); margin-top: 4px; }
+  .callout {
+    background: #fff8f2; border: 1px solid #f3d9bd; border-left: 4px solid #e2933f;
+    border-radius: 8px; padding: 12px 16px; margin: 14px 0; font-size: 13.5px;
+  }
+  .callout.blue { background: #eef5fc; border-color: #c6ddef; border-left-color: var(--brand); }
+  .foot { color: var(--muted); font-size: 12.5px; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); }
+  code { background: #f1f4f8; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; color: #345; }
+  @media (max-width: 640px) {
+    .wrap { padding: 16px 12px 48px; }
+    header.report-head { padding: 24px 20px; }
+    .card { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="report-head">
+    <h1>企业经营分析报告</h1>
+    <div class="sub">《人工智能与经济学研究方法》期末作业 · 第一题 · 独立 HTML 分析报告</div>
+    <div class="meta">
+      <span>数据范围：2019—2024 年企业合成教学数据（七份原表）</span>
+      <span>基准资料截止日：2026-01-01</span>
+      <span class="tag">全部为教学合成数据，不构成真实企业经营结论</span>
+    </div>
+  </header>
+
+  <!-- ============ 摘要 ============ -->
+  <section>
+    <div class="card">
+      <h2>报告摘要</h2>
+      <p class="lead">本报告基于对七份企业原表完成"数据清洗 → 多表连接 → 指标核对"后得到的
+        <strong>合格企业年度表（1000 家企业、5027 个企业年度）</strong>，从四个方面总结分析发现：</p>
+      <div class="summary-grid">
+        <div class="summary-box"><div class="k">经营表现 · 营业收入</div><div class="v">右偏分布</div><div class="k">均值 6655 万元 &gt; 中位数 3587 万元</div></div>
+        <div class="summary-box"><div class="k">经营表现 · 利润率</div><div class="v">对称分布</div><div class="k">均值 0.082 ≈ 中位数 0.081</div></div>
+        <div class="summary-box"><div class="k">指标算法（2022 服务业）</div><div class="v">−0.0431</div><div class="k">汇总比率 0.0592 vs 算术 0.1024</div></div>
+        <div class="summary-box"><div class="k">样本范围（2020→2021）</div><div class="v">符号反转</div><div class="k">全样本 −29.35 vs 平衡 +222.96 万元</div></div>
+      </div>
+      <p class="muted">四项结论详见下文，所有数值均来自 Notebook 本次实际运行输出（见
+        <code>第一题-企业经营分析.ipynb</code> 第 8 小题第一步），单位统一为万元（利润率、比率类为无量纲小数）。</p>
+    </div>
+  </section>
+
+  <!-- ============ 问题一 ============ -->
+  <section>
+    <div class="card">
+      <h2>问题一　经营表现：营业收入与利润率的分布特征</h2>
+      <p>依据第 5 小题六年合并样本（营业收入 n=4861、利润率 n=4710），两项指标的主要分布特征如下表与下图所示。</p>
+
+      <table>
+        <caption class="tbl-caption">表 1　六年合并样本的营业收入与利润率分布统计（营收单位：万元）</caption>
+        <thead>
+          <tr><th>统计量</th><th>营业收入（万元）</th><th>利润率（净利润/营业收入）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>有效记录数</td><td>4861</td><td>4710</td></tr>
+          <tr><td>均值</td><td>6655.31</td><td>0.0823</td></tr>
+          <tr><td>中位数</td><td>3587.00</td><td>0.0805</td></tr>
+          <tr><td>样本标准差</td><td>19053.38</td><td>0.1699</td></tr>
+          <tr><td>第一四分位数 Q1</td><td>1857.40</td><td>−0.0270</td></tr>
+          <tr><td>第三四分位数 Q3</td><td>7213.15</td><td>0.1878</td></tr>
+          <tr><td>最小值</td><td>0.00</td><td>−0.5283</td></tr>
+          <tr><td>最大值</td><td>595413.00（≈59.54 亿元）</td><td>2.5000</td></tr>
+          <tr><td>99 分位（参考）</td><td>49503.04（≈4.95 亿元）</td><td>—</td></tr>
+        </tbody>
+      </table>
+
+      <div class="figure">
+        <img src="outputs/distribution_revenue_profit_margin.png" alt="营业收入与利润率分布图">
+        <div class="fig-caption">图 1　营业收入与利润率分布（六年合并，直方图横轴截断至 99/1%—99% 分位以突出主体）</div>
+      </div>
+
+      <h3>主要分布特征</h3>
+      <ul>
+        <li><strong>营业收入呈明显的右偏分布。</strong>均值 <span class="key-num">6655.31 万元</span> 显著高于中位数
+          <span class="key-num">3587 万元</span>，标准差高达 19053.38 万元；99 分位约 4.95 亿元、最大值达 59.54 亿元，
+          而中间 50% 的企业集中在 1857—7213 万元。少数极高营收企业把均值大幅拉高，多数企业处于数千万元量级，
+          用"均值"概括营收会高估典型企业的规模。</li>
+        <li><strong>利润率大体对称、集中在 0 附近。</strong>均值 <span class="key-num">0.0823</span> ≈ 中位数
+          <span class="key-num">0.0805</span>，标准差 0.1699；第一四分位数为负（−0.027），即约 25% 的企业处于亏损，
+          最大值 2.5 为极端离群值。整体利润率围绕略高于 0 的水平对称分布，两端为高盈利与深度亏损的厚尾。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 问题二 ============ -->
+  <section>
+    <div class="card">
+      <h2>问题二　指标算法：算术平均 vs 汇总比率利润率</h2>
+      <p>任选 <strong>2022 年 · 服务业</strong>（利润率有效且行业已知的 187 家企业）说明两种利润率算法的差异。</p>
+
+      <table>
+        <caption class="tbl-caption">表 2　2022 年 · 服务业利润率算法对比简表（利润率单位：1；有效企业数 187）</caption>
+        <thead>
+          <tr><th>算法</th><th>有效企业数</th><th>计算口径</th><th>利润率</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>算术平均利润率</td><td>187</td><td>组内各企业利润率的简单平均</td><td><strong>0.102350</strong></td></tr>
+          <tr><td>汇总比率利润率</td><td>187</td><td>组内净利润合计 ÷ 营业收入合计</td><td><strong>0.059215</strong></td></tr>
+          <tr><td>两者差值（汇总 − 算术）</td><td>187</td><td>—</td><td><span class="down">−0.043135</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>差异来源——大企业权重。</strong>汇总比率利润率实质是以营收为权重的加权平均，规模越大的企业贡献的分子（净利润）
+        与分母（营业收入）越大；算术平均则给每家企业同等权重。该组营收最高的企业
+        <code>E000002</code>（59.54 亿元）利润率仅 <span class="key-num">0.001235</span>，其巨大营收把汇总比率压向大企业水平，
+        导致汇总比率比算术平均低 0.043135。
+      </div>
+
+      <p>这说明<strong>同一组数据用不同算法会得出明显不同的"行业利润率"</strong>，报告时必须注明算法口径，并说明大企业
+        （尤其是利润率偏低的高营收企业）对汇总比率的决定性影响。</p>
+    </div>
+  </section>
+
+  <!-- ============ 问题三 ============ -->
+  <section>
+    <div class="card">
+      <h2>问题三　样本范围：全样本 vs 平衡样本</h2>
+      <p>任选 <strong>2020→2021</strong> 这对相邻年份，比较全样本与平衡样本两种口径下平均营业收入的变化。</p>
+
+      <table>
+        <caption class="tbl-caption">表 3　2020→2021 样本范围对比简表（单位：万元）</caption>
+        <thead>
+          <tr><th>样本口径</th><th>企业数(2020/2021)</th><th>2020 年均值</th><th>2021 年均值</th><th>差额(2021−2020)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>全样本（每年营收非缺失的全部企业）</td><td>756 / 794</td><td>6355.93</td><td>6326.58</td><td><span class="down">−29.35</span></td></tr>
+          <tr><td>平衡样本（两年营收均有值的共同企业）</td><td>687</td><td>6365.12</td><td>6588.08</td><td><span class="up">+222.96</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="figure">
+        <img src="outputs/revenue_change_comparison.png" alt="平均营业收入变化对比图">
+        <div class="fig-caption">图 2　相邻年份平均营业收入变化：全样本 vs 平衡样本（五对相邻年份差额序列）</div>
+      </div>
+
+      <h3>样本范围如何影响结论</h3>
+      <ul>
+        <li><strong>企业数不同。</strong>全样本两年分别纳入 756、794 家企业，随进入/退出而变化；平衡样本锁定两年营收均有的
+          <strong>687 家</strong>共同企业，口径恒定。</li>
+        <li><strong>指标结果不同，甚至符号反转。</strong>全样本口径下平均营收从 6355.93 降到 6326.58 万元（差额
+          <span class="down">−29.35 万元</span>，看似下滑）；平衡样本口径下从 6365.12 升到 6588.08 万元（差额
+          <span class="up">+222.96 万元</span>，实为增长）。</li>
+        <li><strong>解释不同。</strong>全样本的"下降"是 2021 年新进入/退出企业（多为低营收企业）稀释了当年均值，并非存量企业
+          经营恶化；平衡样本剔除了进入/退出企业的规模结构变化，反映的是同一批企业的真实增长。</li>
+      </ul>
+      <p>因此，<strong>比较平均营收趋势时必须交代样本口径</strong>，否则会得出"下滑"或"增长"完全相反的结论。</p>
+    </div>
+  </section>
+
+  <!-- ============ 问题四 ============ -->
+  <section>
+    <div class="card">
+      <h2>问题四　披露时点与研究局限</h2>
+      <p>引用第 7 小题的 <strong>E000698（2023 年报告）</strong>，对比两个资料截止日下可观察的记录及其变化。</p>
+
+      <table>
+        <caption class="tbl-caption">表 4　E000698 的 2023 年报告：前后两个截止日对比（指定案例表）</caption>
+        <thead>
+          <tr><th>项目</th><th>早期截止日 2024-07-01</th><th>基准截止日 2026-01-01</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>入选报告编号</td><td><code>REP-E000698-2023-1</code></td><td><code>REP-E000698-2023-2</code></td></tr>
+          <tr><td>版本号</td><td>1</td><td>2</td></tr>
+          <tr><td>公布日期</td><td>2024-04-15</td><td>2025-02-01</td></tr>
+          <tr><td>所替代报告（supersedes）</td><td>—</td><td><code>REP-E000698-2023-1</code></td></tr>
+          <tr><td>营业收入（万元）</td><td><strong>4491.61</strong></td><td><strong>4671.27</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h3>现有资料能支持哪些判断</h3>
+      <ul>
+        <li><strong>站在早期截止日（2024-07-01）已能判断：</strong>E000698 有一份 2023 年报
+          <code>REP-E000698-2023-1</code>（v1，2024-04-15 公布），据此可判断其 2023 年营业收入为
+          <span class="key-num">4491.61 万元</span>，并完成后续全部指标计算——这是早期资料的"可获得事实"。</li>
+        <li><strong>补充后续公开资料后才能判断：</strong>2025-02-01 又公布修订稿
+          <code>REP-E000698-2023-2</code>（v2，替代 v1），将营业收入修订为
+          <span class="key-num">4671.27 万元</span>。只有到基准截止日（2026-01-01）看到这份修订稿，才能判断
+          "早先的 4491.61 万元口径已被更正"，早期无法预见这一修订。</li>
+      </ul>
+
+      <h3>进一步判断还需的证据</h3>
+      <ol>
+        <li>修订稿的<strong>更正原因</strong>（审计调整、会计政策变更还是前期差错），以区分是口径变化还是真实经营变化；</li>
+        <li>同期可比企业是否也出现<strong>集中修订</strong>，以排除系统性因素；</li>
+        <li><strong>更长的时间窗口</strong>，观察是否还有后续修订；</li>
+        <li>该企业的<strong>非财务信息</strong>（经营、监管、媒体报道）作为交叉印证。</li>
+      </ol>
+
+      <div class="callout blue">
+        <strong>方法论启示：</strong>若用早期截止日做分析，会系统性地把"当时尚未修订的初版财报"当作最终事实，并把
+        "尚未公布的原表指标/属性"当作缺失，从而低估样本信息、误判企业规模与重点身份。研究者必须明确资料截止日，
+        并区分"数据缺失"与"截至某日尚未公开"，否则结论会随截止日后移而漂移。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 结论 ============ -->
+  <section>
+    <div class="card">
+      <h2>结论</h2>
+      <ul>
+        <li><strong>经营表现</strong>：营业收入右偏、少数大企业主导均值；利润率对称、约四分之一企业亏损。</li>
+        <li><strong>指标算法</strong>：汇总比率利润率以营收为权重，受大企业支配，与算术平均可相差约 0.043。</li>
+        <li><strong>样本范围</strong>：全样本与平衡样本可令平均营收变化方向相反，趋势结论高度依赖样本口径。</li>
+        <li><strong>披露时点</strong>：财报修订与指标晚公布会随截止日后移改写企业财务画像，研究须明确截止日并正视其局限。</li>
+      </ul>
+      <p class="muted">本报告所有数值与 Notebook 第 8 小题第一步的运行输出逐项一致；两张统计图与合格企业年度表、
+        统计汇总表、指定案例表均保存在 <code>outputs/</code> 目录，可通过相对路径正常打开。</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    数据来源：2019—2024 年企业合成教学数据（七份原表，仅本地运行）。报告生成环境：Python 3.13.14 · pandas 3.1.2 ·
+    numpy 2.5.5 · matplotlib 3.11.2。本报告为教学演示用途，全部数据为合成数据，不构成任何真实企业经营结论。
+  </div>
+
+</div>
+</body>
+</html>

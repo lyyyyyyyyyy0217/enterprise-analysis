@@ -18,6 +18,7 @@
 
 - Python 3.13.14
 - pandas 3.1.2
+- numpy 2.5.5
 - openpyxl 3.1.5
 - matplotlib 3.11.2
 
@@ -40,4 +41,6 @@
 - notes/ —— 任务说明书、执行计划、迭代经验、AI 交互与人工检查记录、开工前硬规格清单
 - references/ —— 模板与列名速查
 - 第一题-企业经营分析.ipynb —— 工作 Notebook
+- 经营分析报告.html —— 第 8 小题独立中文分析报告（相对路径引用 outputs/ 统计图）
+- 提交记录.md —— 仓库链接与完整 commit history
 - CODEBUDDY.md —— 项目规则文件
